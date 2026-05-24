@@ -39,7 +39,7 @@ CHURN_COLORS = {
     "High": "#c0392b",
 }
 
-# Danh mục chỉ số — dùng trên nhiều biểu đồ (đa chiều theo yêu cầu báo cáo)
+# Danh mục chỉ số — dùng trên nhiều biểu đồ 
 SEGMENT_KPI_METRICS = [
     "Customer_Count",
     "Total_Revenue",

@@ -52,7 +52,7 @@ def process_data(spark):
         F.sum("TotalSales").alias("Monetary")
     )
 
-    # 4. PHÂN HẠNG ĐIỂM SỐ (RFM SCORING) - dùng cho giải thích nghiệp vụ
+    # 4. PHÂN HẠNG ĐIỂM SỐ (RFM SCORING) 
     # Chia dữ liệu thành 5 nhóm (ntile 5) - thang điểm từ 1 đến 5
     # R_Score: Ngày mua gần nhất càng nhỏ thì điểm càng cao (nên phải sắp xếp desc)
     rfm_scored = rfm_df \
@@ -116,6 +116,8 @@ def process_data(spark):
 
     # Làm tròn cột Monetary 
     rfm_final = rfm_final.withColumn("Monetary", F.round(F.col("Monetary"), 2))
+
+    # Làm giàu dữ liệu với các chỉ số hành vi và phân tích sản phẩm để có thêm insight cho đội sale/marketing (FR4)
 
     # === ENRICHMENT: CUSTOMER BEHAVIOR FEATURES ===
     customer_behavior = df_clean.groupBy("Customer ID").agg(
@@ -214,7 +216,7 @@ def process_data(spark):
     )
 
     # 7. LƯU TRỮ KẾT QUẢ CUỐI CÙNG (GOLD STAGE)
-    # Lưu vào thư mục data/3_curated để sẵn sàng cho báo cáo/visualization
+    # Lưu vào thư mục data/3_curated 
     output_path = _build_storage_path(storage_base_uri, "data/3_curated/customer_segments.parquet")
     segment_kpi_path = _build_storage_path(storage_base_uri, "data/3_curated/segment_kpi.parquet")
     churn_kpi_path = _build_storage_path(storage_base_uri, "data/3_curated/churn_kpi.parquet")
